@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 
 export const Toast = ({ title, message, duration = 3000, onClose }) => {
   useEffect(() => {

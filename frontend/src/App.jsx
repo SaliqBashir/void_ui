@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from './components/Button';
 import { Card } from './components/Card';
-import { Badge } from './components/Badge';
 import { Input } from './components/Input';
 import { Modal } from './components/Modal';
 import { Alert } from './components/Alert';
@@ -14,9 +13,7 @@ import { ToastContainer } from './components/Toast';
 import { Footer } from './components/Footer';
 import { Heading } from './components/Heading';
 import { Breadcrumb } from './components/Breadcrumb';
-import { ButtonGroup } from './components/ButtonGroup';
 import { Dropdown } from './components/Dropdown';
-import { ListGroup } from './components/ListGroup';
 import { Pagination } from './components/Pagination';
 import { Placeholder } from './components/Placeholder';
 import { FileUpload } from './components/FileUpload';
@@ -128,6 +125,7 @@ function App() {
               <Button variant="primary">Default</Button>
               <Button variant="cyan">Primary Action</Button>
               <Button variant="red">Secondary Action</Button>
+              <Button variant="yellow" onClick={() => setIsModalOpen(true)}>Open Modal</Button>
             </div>
           </Card>
 
