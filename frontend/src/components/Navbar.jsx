@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from './Button';
 
-export const Navbar = ({ brand, links }) => {
+export const Navbar = ({ brand, links, brandTooltip = 'Very Opinionated Interface Design' }) => {
   const [isFloating, setIsFloating] = useState(false);
-  const [mode, setMode] = useState('light');
+  const [mode, setMode] = useState(() =>
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  );
   const [palette, setPalette] = useState('default');
 
   useEffect(() => {
@@ -18,29 +20,28 @@ export const Navbar = ({ brand, links }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMode = () => {
-    if (mode === 'light') {
+  useEffect(() => {
+    if (mode === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
-      setMode('dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
-      setMode('light');
     }
-  };
+  }, [mode]);
 
-  const togglePalette = () => {
-    if (palette === 'default') {
+  useEffect(() => {
+    if (palette === 'retro') {
       document.documentElement.setAttribute('data-palette', 'retro');
-      setPalette('retro');
     } else {
       document.documentElement.removeAttribute('data-palette');
-      setPalette('default');
     }
-  };
+  }, [palette]);
+
+  const toggleMode = () => setMode(prev => (prev === 'light' ? 'dark' : 'light'));
+  const togglePalette = () => setPalette(prev => (prev === 'default' ? 'retro' : 'default'));
 
   return (
     <nav className={`nav-void ${isFloating ? 'floating' : ''}`}>
-      <div className="nav-brand">{brand}</div>
+      <div className="nav-brand" data-tooltip={brandTooltip} tabIndex={0}>{brand}</div>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         {links.map((link, i) => (
           <a key={i} href={link.href} className="nav-link-void">

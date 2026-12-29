@@ -8,9 +8,10 @@ export const Progress = ({ value = 0, color = 'cyan' }) => {
     <div className="progress-container-void">
       <div 
         className="progress-bar-void" 
-        style={{ 
+        style={{
           width: `${clampedValue}%`,
-          background: `var(--accent-${color})`
+          background: `var(--accent-${color})`,
+          color: `var(--on-accent-${color})`
         }}
       >
         {clampedValue > 5 ? `${clampedValue}%` : ''}
