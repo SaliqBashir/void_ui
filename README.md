@@ -27,6 +27,22 @@ Hover the `VOID_UI` brand in the top bar if you want the long version.
   `PALETTE:` buttons in the top bar; underneath they just set `data-theme`
   and `data-palette` attributes on `<html>`.
 
+## Screenshots
+
+The showcase in light/dark × Default/Retro (top of the page — headings,
+alerts, progress bars, accordion):
+
+| Light / Default | Dark / Default |
+| --- | --- |
+| ![Light mode, Default palette](docs/screenshots/light-default.png) | ![Dark mode, Default palette](docs/screenshots/dark-default.png) |
+| **Light / Retro** | **Dark / Retro** |
+| ![Light mode, Retro palette](docs/screenshots/light-retro.png) | ![Dark mode, Retro palette](docs/screenshots/dark-retro.png) |
+
+Buttons lift on hover (shadow grows from 4px to 8px as the button moves
+up-left) and press back down on click — `PRIMARY ACTION` is hovered here:
+
+<p><img src="docs/screenshots/button-hover.png" width="520" alt="Button hover: Primary Action lifts with a larger hard shadow"></p>
+
 ## Components
 
 Everything in `frontend/src/components/`, styled by the single stylesheet
@@ -99,6 +115,7 @@ whole system by overriding the `--bg-*`, `--text-*`, `--accent-*`, and
 void_ui/
 ├── README.md
 ├── LICENSE
+├── docs/screenshots/          # README screenshots
 └── frontend/                  # the entire app — no backend
     ├── index.html             # fonts + title shell
     ├── package.json
