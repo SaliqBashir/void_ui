@@ -49,7 +49,7 @@ function App() {
       
       <Navbar 
         brand="VOID_UI" 
-        links={[{label: 'Docs', href: '#'}, {label: 'Components', href: '#'}, {label: 'Github', href: '#'}]} 
+        links={[{label: 'Source', href: 'https://github.com/SaliqBashir/void_ui'}]} 
       />
       
       <div style={{ padding: '2rem 4rem', maxWidth: '1200px', margin: '0 auto' }}>
