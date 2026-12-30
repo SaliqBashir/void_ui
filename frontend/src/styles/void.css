@@ -116,6 +116,25 @@ h1, h2, h3, h4, h5, h6 {
   transition: all var(--transition-fast);
 }
 
+/* Showcase layout (App) */
+.showcase-container {
+  padding: 2rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+.spinner-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: 100px;
+  flex-wrap: wrap;
+}
+
 /* Buttons: rest at 4px shadow, hover lifts up-left as the shadow grows to
    8px, :active presses fully down-right by the rest offset (4px) with no
    shadow left. :active must come after :hover (equal specificity) or a
@@ -796,4 +815,106 @@ select.input-void {
 .file-upload-void:hover, .file-upload-void.drag-active {
   background: var(--accent-yellow);
   color: var(--on-accent-yellow);
+}
+
+/* ── Responsive: stack the grid, wrap the nav, shrink type/padding ── */
+@media (max-width: 768px) {
+  .showcase-container {
+    padding: 1rem;
+  }
+  /* min(100%, 350px) keeps a single column from overflowing <350px screens */
+  .showcase-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .nav-void {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem 1rem;
+  }
+  .nav-void.floating {
+    width: calc(100% - 2rem);
+  }
+  .nav-brand {
+    font-size: 1.2rem;
+    margin-right: 0;
+  }
+  .nav-controls {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .nav-link-void {
+    margin-left: 0;
+  }
+
+  .card-void {
+    padding: 1.25rem;
+  }
+  .heading-void {
+    max-width: 100%;
+  }
+  .heading-level-1 { font-size: 2.4rem; }
+  .heading-level-2 { font-size: 1.9rem; }
+  .heading-level-3 { font-size: 1.55rem; }
+  .heading-level-4 { font-size: 1.3rem; }
+  .heading-level-5 { font-size: 1.1rem; }
+
+  .tabs-void {
+    overflow-x: auto;
+  }
+  .tab-link-void {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.6rem 0.9rem;
+  }
+  .breadcrumb-void {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .btn-group-void {
+    flex-wrap: wrap;
+  }
+  .accordion-header, .accordion-content {
+    padding: 0.75rem;
+  }
+  .file-upload-void {
+    padding: 2rem 1rem;
+  }
+  .footer-void {
+    padding: 1.25rem;
+  }
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+  .toast-void {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-separator {
+    display: none;
+  }
+  .nav-brand {
+    font-size: 1.05rem;
+  }
+  .card-void {
+    padding: 1rem;
+  }
+  .btn-void {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+  .heading-level-1 { font-size: 2rem; }
+  .heading-level-3 { font-size: 1.35rem; }
+  .footer-brand {
+    font-size: 1.15rem;
+  }
+  .page-link-void {
+    padding: 0.5rem 0.75rem;
+  }
 }

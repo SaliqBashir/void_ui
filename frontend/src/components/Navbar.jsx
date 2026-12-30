@@ -42,13 +42,13 @@ export const Navbar = ({ brand, links, brandTooltip = 'Very Opinionated Interfac
   return (
     <nav className={`nav-void ${isFloating ? 'floating' : ''}`}>
       <div className="nav-brand" data-tooltip={brandTooltip} tabIndex={0}>{brand}</div>
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <div className="nav-controls" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         {links.map((link, i) => (
           <a key={i} href={link.href} className="nav-link-void">
             {link.label}
           </a>
         ))}
-        <span style={{ borderLeft: '2px solid var(--border-color)', height: '20px', margin: '0 0.5rem' }}></span>
+        <span className="nav-separator" style={{ borderLeft: '2px solid var(--border-color)', height: '20px', margin: '0 0.5rem' }}></span>
         <Button variant="primary" onClick={toggleMode} style={{ padding: '0.2rem 0.5rem', fontSize: '0.7rem' }}>
           MODE: {mode.toUpperCase()}
         </Button>

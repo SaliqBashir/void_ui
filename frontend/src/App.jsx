@@ -52,9 +52,9 @@ function App() {
         links={[{label: 'Source', href: 'https://github.com/SaliqBashir/void_ui'}]} 
       />
       
-      <div style={{ padding: '2rem 4rem', maxWidth: '1200px', margin: '0 auto' }}>
+      <div className="showcase-container">
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '3rem' }}>
+        <div className="showcase-grid">
           
           {/* Headings Section */}
           <Card title="Headings">
@@ -106,7 +106,7 @@ function App() {
 
           {/* Spinners Section */}
           <Card title="Spinners & Loaders">
-            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', height: '100px' }}>
+            <div className="spinner-row">
               <Spinner variant="spin" />
               <Spinner variant="box" />
               <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>RENDERING...</span>
