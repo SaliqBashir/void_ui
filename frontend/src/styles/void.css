@@ -38,7 +38,7 @@
   --shadow-color: #000000;
   --shadow-void: 4px 4px 0px 0px var(--shadow-color);
   --shadow-void-hover: 8px 8px 0px 0px var(--shadow-color);
-  --shadow-void-active: 2px 2px 0px 0px var(--shadow-color);
+  --shadow-void-active: 0px 0px 0px 0px var(--shadow-color);
 
   --transition-fast: 0.15s ease;
 }
@@ -117,8 +117,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Buttons: rest at 4px shadow, hover lifts up-left as the shadow grows to
-   8px, :active presses back down-right into a 2px shadow. :active must come
-   after :hover (equal specificity) or a press while hovering lifts instead. */
+   8px, :active presses fully down-right by the rest offset (4px) with no
+   shadow left. :active must come after :hover (equal specificity) or a
+   press while hovering lifts instead. */
 .btn-void {
   border: var(--border-thick);
   color: var(--text-primary);
@@ -140,7 +141,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-void:active:not(:disabled) {
   box-shadow: var(--shadow-void-active);
-  transform: translate(2px, 2px);
+  transform: translate(4px, 4px);
 }
 .btn-void:focus-visible {
   outline: 2px solid var(--text-primary);
